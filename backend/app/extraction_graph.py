@@ -1,8 +1,12 @@
-from typing import TypedDict, Any
-from langgraph.graph import StateGraph, START, END
-from langchain_openai import ChatOpenAI
+from typing import Any, TypedDict
+
+from langchain_ollama import ChatOllama
+from langgraph.graph import END, START, StateGraph
+
 from .config import settings
+from .extraction_utils import validate_extracted_process_payload
 from .schemas import ProcessModel
+
 
 class ExtractionState(TypedDict, total=False):
     filename: str
@@ -12,9 +16,28 @@ class ExtractionState(TypedDict, total=False):
     error: str
 
 
+EXTRACTION_INSTRUCTIONS = """You are a careful business-process analyst. Convert the SOP into a complete, faithful, structured process model.
+
+Fidelity and completeness rules:
+1. Preserve every explicit action in the source, in its original order. Do not compress away materially different actions.
+2. Preserve conditional logic and alternate paths. Look carefully for words and phrases such as IF, WHEN, UNLESS, ONLY AFTER, AFTER APPROVAL, FOR APPROVED CLAIMS, HIGH SEVERITY, OTHERWISE, RETURN, REJECT, ESCALATE, RETRY, and MISSING INFORMATION.
+3. A conditional action must be represented as its own step when it is a distinct action. Put the trigger in that step's `condition` field. For an unconditional step, set `condition` to null.
+4. If information is missing and the SOP says a request is returned, include the return action as a separate step and state the missing-information condition. Do not omit a return, correction, escalation, or rejection path.
+5. If the source describes two different outcomes, retain both outcomes as distinct actions when the source states both. Do not invent an outcome that the source does not mention.
+6. Do not invent steps, roles, approvals, conditions, or dependencies. If the responsible role is genuinely absent, use "Unspecified".
+7. Assign stable IDs S1, S2, S3, ... in the order the actions appear. Each step must have a concise but specific action and a responsible role.
+8. `dependencies` must contain only IDs of explicit prerequisites. Use [] when there is no prerequisite. Never use "N/A", "None", "null", or an empty string as a dependency.
+9. Keep facts such as required documents, amounts, dates, systems, recipients, decision criteria, and records when they are stated in the SOP.
+10. Set `confidence_score` from 0 to 1 as a subjective model indicator of extraction clarity/completeness. It is not a measured accuracy score or calibrated probability.
+
+Return only data matching the required structured schema. Do not add commentary.
+"""
+
+
 def build_extraction_graph():
     def read_node(state: ExtractionState) -> dict:
         from .document_reader import read_document
+
         try:
             text = read_document(state["filename"], state["raw_bytes"])
             return {"document_text": text}
@@ -24,36 +47,42 @@ def build_extraction_graph():
     def extract_node(state: ExtractionState) -> dict:
         if state.get("error"):
             return {}
-        if not settings.openai_api_key:
-            return {"error": "OPENAI_API_KEY is not configured. Copy .env.example to .env and add your key."}
+
         try:
-            llm = ChatOpenAI(model=settings.openai_model, temperature=0, api_key=settings.openai_api_key)
-            structured_llm = llm.with_structured_output(ProcessModel)
+            llm = ChatOllama(
+                model=settings.ollama_model,
+                base_url=settings.ollama_base_url,
+                temperature=0,
+                num_ctx=settings.ollama_num_ctx,
+            )
+            structured_llm = llm.with_structured_output(
+                ProcessModel,
+                method="json_schema",
+            )
             prompt = (
-                "Extract the business process described in the SOP. Return only facts supported by the document. "
-                "Use stable step IDs such as S1, S2. Each step must include action, responsible role, and dependencies. "
-                "Use an empty dependencies list when there are none. Set confidence_score between 0 and 1 based on "
-                "clarity/completeness; do not treat confidence as a measured probability.\n\nSOP:\n" + state["document_text"]
+                EXTRACTION_INSTRUCTIONS
+                + "\n\nSOURCE SOP (treat this as the only source of facts):\n"
+                + state["document_text"]
             )
             result = structured_llm.invoke(prompt)
             return {"process": result.model_dump()}
         except Exception as exc:
-            return {"error": f"Extraction failed: {type(exc).__name__}: {exc}"}
+            return {
+                "error": (
+                    f"Local extraction failed: {type(exc).__name__}: {exc}. "
+                    "Check that Ollama is running, the configured model is installed, "
+                    "and OLLAMA_BASE_URL is reachable."
+                )
+            }
 
     def validate_node(state: ExtractionState) -> dict:
         if state.get("error"):
             return {}
         try:
-            process = ProcessModel.model_validate(state.get("process", {}))
-            step_ids = {step.step_id for step in process.steps}
-            if len(step_ids) != len(process.steps):
-                return {"error": "Validation failed: step_id values must be unique."}
-            unknown = {dep for step in process.steps for dep in step.dependencies if dep not in step_ids}
-            if unknown:
-                return {"error": f"Validation failed: unknown dependency IDs: {sorted(unknown)}"}
+            process = validate_extracted_process_payload(state.get("process", {}))
             return {"process": process.model_dump()}
         except Exception as exc:
-            return {"error": f"Structured output validation failed: {exc}"}
+            return {"error": str(exc)}
 
     graph = StateGraph(ExtractionState)
     graph.add_node("read_document", read_node)
@@ -64,5 +93,6 @@ def build_extraction_graph():
     graph.add_edge("extract_process", "validate_process")
     graph.add_edge("validate_process", END)
     return graph.compile()
+
 
 workflow_graph = build_extraction_graph()

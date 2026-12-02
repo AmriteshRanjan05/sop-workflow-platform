@@ -18,6 +18,8 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://sop_user:sop_password@db:5432/sop_workflow
       CORS_ORIGINS: http://localhost:3000
+      # On Docker Desktop for macOS, the Ollama service runs on the host.
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
     ports: ["8001:8000"]
     depends_on:
       db:

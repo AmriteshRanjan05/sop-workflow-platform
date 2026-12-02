@@ -1,0 +1,393 @@
+[
+  {
+    "case_id": "SOP-01",
+    "filename": "01_purchase_request.txt",
+    "must_cover": [
+      {
+        "name": "purchase request details",
+        "phrases": [
+          "item description",
+          "item details",
+          "description of the item"
+        ]
+      },
+      {
+        "name": "business reason",
+        "phrases": [
+          "business reason",
+          "business justification",
+          "reason for the purchase"
+        ]
+      },
+      {
+        "name": "quantity is captured",
+        "phrases": [
+          "quantity",
+          "number of items"
+        ]
+      },
+      {
+        "name": "estimated cost is captured",
+        "phrases": [
+          "estimated cost",
+          "cost estimate"
+        ]
+      },
+      {
+        "name": "employee submits to line manager",
+        "phrases": [
+          "line manager",
+          "manager"
+        ]
+      },
+      {
+        "name": "manager checks need and budget",
+        "phrases": [
+          "business need",
+          "budget"
+        ]
+      },
+      {
+        "name": "missing-information return path",
+        "phrases": [
+          "returns the request",
+          "return the request",
+          "send the request back",
+          "returned to the employee"
+        ]
+      },
+      {
+        "name": "approval or rejection decision",
+        "phrases": [
+          "approves or rejects",
+          "approve or reject",
+          "approval or rejection"
+        ]
+      },
+      {
+        "name": "decision is recorded",
+        "phrases": [
+          "records the decision",
+          "record the decision",
+          "documents the decision"
+        ]
+      }
+    ],
+    "must_capture_condition": [
+      "information is missing",
+      "missing information",
+      "information is incomplete",
+      "required information is missing"
+    ]
+  },
+  {
+    "case_id": "SOP-02",
+    "filename": "02_employee_onboarding.txt",
+    "must_cover": [
+      {
+        "name": "signed offer received",
+        "phrases": [
+          "signed offer",
+          "offer is signed"
+        ]
+      },
+      {
+        "name": "employee record created",
+        "phrases": [
+          "employee record",
+          "new employee record"
+        ]
+      },
+      {
+        "name": "personal documents are collected",
+        "phrases": [
+          "personal documents",
+          "personal information",
+          "personal details",
+          "personal and tax documents"
+        ]
+      },
+      {
+        "name": "tax documents are collected",
+        "phrases": [
+          "tax documents",
+          "tax documentation",
+          "tax forms"
+        ]
+      },
+      {
+        "name": "laptop is provisioned",
+        "phrases": [
+          "laptop",
+          "computer"
+        ]
+      },
+      {
+        "name": "system accounts are provisioned",
+        "phrases": [
+          "system accounts",
+          "accounts",
+          "user accounts"
+        ]
+      },
+      {
+        "name": "IT provisioning follows onboarding ticket",
+        "phrases": [
+          "onboarding ticket",
+          "ticket"
+        ]
+      },
+      {
+        "name": "manager confirms start date",
+        "phrases": [
+          "start date",
+          "starting date"
+        ]
+      },
+      {
+        "name": "onboarding buddy assigned",
+        "phrases": [
+          "onboarding buddy",
+          "buddy"
+        ]
+      },
+      {
+        "name": "checklist completion confirmed",
+        "phrases": [
+          "checklist",
+          "all onboarding items",
+          "onboarding tasks"
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "SOP-03",
+    "filename": "03_it_access_request.txt",
+    "must_cover": [
+      {
+        "name": "application and access level specified",
+        "phrases": [
+          "application",
+          "access level",
+          "level of access"
+        ]
+      },
+      {
+        "name": "manager reviews business justification",
+        "phrases": [
+          "business justification",
+          "business reason"
+        ]
+      },
+      {
+        "name": "IT checks access policy",
+        "phrases": [
+          "access policy",
+          "policy"
+        ]
+      },
+      {
+        "name": "IT grants approved access",
+        "phrases": [
+          "grants",
+          "provides",
+          "provisions"
+        ]
+      },
+      {
+        "name": "access change is recorded",
+        "phrases": [
+          "records the change",
+          "records access",
+          "documents the change"
+        ]
+      },
+      {
+        "name": "employee verifies and closes request",
+        "phrases": [
+          "verifies access",
+          "confirms access"
+        ]
+      },
+      {
+        "name": "request is closed",
+        "phrases": [
+          "closes the request",
+          "close the request",
+          "request is closed"
+        ]
+      }
+    ],
+    "must_capture_condition": [
+      "if approved",
+      "request is approved",
+      "when approved",
+      "after approval",
+      "approved"
+    ]
+  },
+  {
+    "case_id": "SOP-04",
+    "filename": "04_expense_reimbursement.txt",
+    "must_cover": [
+      {
+        "name": "receipts are required",
+        "phrases": [
+          "receipts",
+          "receipt"
+        ]
+      },
+      {
+        "name": "expense date is captured",
+        "phrases": [
+          "date"
+        ]
+      },
+      {
+        "name": "expense category is captured",
+        "phrases": [
+          "category"
+        ]
+      },
+      {
+        "name": "expense amount is captured",
+        "phrases": [
+          "amount"
+        ]
+      },
+      {
+        "name": "manager checks business purpose",
+        "phrases": [
+          "business purpose",
+          "business reason"
+        ]
+      },
+      {
+        "name": "manager approves or rejects claim",
+        "phrases": [
+          "approves or rejects",
+          "approve or reject",
+          "approval or rejection"
+        ]
+      },
+      {
+        "name": "finance validates receipt",
+        "phrases": [
+          "validates the receipt",
+          "checks the receipt",
+          "receipt validation"
+        ]
+      },
+      {
+        "name": "finance checks policy limits",
+        "phrases": [
+          "policy limits",
+          "expense policy",
+          "policy limit"
+        ]
+      },
+      {
+        "name": "reimbursement is scheduled and reference recorded",
+        "phrases": [
+          "schedules the reimbursement",
+          "schedules reimbursement",
+          "transaction reference",
+          "reference number"
+        ]
+      },
+      {
+        "name": "employee is notified",
+        "phrases": [
+          "employee is notified",
+          "notifies the employee",
+          "notification to the employee"
+        ]
+      }
+    ],
+    "must_capture_condition": [
+      "approved claims",
+      "claim is approved",
+      "for approved",
+      "after approval",
+      "claim approved by manager"
+    ]
+  },
+  {
+    "case_id": "SOP-05",
+    "filename": "05_incident_escalation.txt",
+    "must_cover": [
+      {
+        "name": "incident impact is logged",
+        "phrases": [
+          "impact"
+        ]
+      },
+      {
+        "name": "affected service is logged",
+        "phrases": [
+          "affected service",
+          "service affected"
+        ]
+      },
+      {
+        "name": "reported time is logged",
+        "phrases": [
+          "time reported",
+          "time of report",
+          "reported at"
+        ]
+      },
+      {
+        "name": "severity assigned using rubric",
+        "phrases": [
+          "severity",
+          "incident rubric",
+          "severity rubric"
+        ]
+      },
+      {
+        "name": "on-call engineer alerted",
+        "phrases": [
+          "on-call engineer",
+          "on call engineer"
+        ]
+      },
+      {
+        "name": "incident manager alerted",
+        "phrases": [
+          "incident manager"
+        ]
+      },
+      {
+        "name": "investigation and status updates coordinated",
+        "phrases": [
+          "investigation",
+          "status updates",
+          "status update"
+        ]
+      },
+      {
+        "name": "service owner confirms resolution",
+        "phrases": [
+          "service owner",
+          "confirms resolution",
+          "confirmation of resolution"
+        ]
+      },
+      {
+        "name": "support agent closes incident record",
+        "phrases": [
+          "support agent",
+          "closes the incident",
+          "closes the incident record"
+        ]
+      }
+    ],
+    "must_capture_condition": [
+      "high severity",
+      "high-severity",
+      "severity is high"
+    ]
+  }
+]
