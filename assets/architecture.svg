@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">SOP Workflow Platform architecture</title>
+  <desc id="desc">A two-row architecture diagram showing a Next.js upload interface, FastAPI endpoint, document reader, LangGraph and OpenAI extraction, Pydantic validation, SQLAlchemy persistence, review API, and reviewer interface.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7FAFF"/><stop offset="1" stop-color="#EEF3FF"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891B2"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#4F46E5"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#18356B" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#7892C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      .eyebrow{font:700 16px Inter,Arial,sans-serif;letter-spacing:2.8px;fill:#61749A}
+      .headline{font:700 34px Inter,Arial,sans-serif;fill:#142449}
+      .sub{font:400 17px Inter,Arial,sans-serif;fill:#697A9B}
+      .node{fill:#fff;stroke:#DCE5F5;stroke-width:1.5;filter:url(#shadow)}
+      .node-title{font:700 20px Inter,Arial,sans-serif;fill:#142449}
+      .node-detail{font:400 15px Inter,Arial,sans-serif;fill:#667795}
+      .step{font:700 12px Inter,Arial,sans-serif;letter-spacing:1.3px;fill:#fff}
+      .arrow{fill:none;stroke:#7892C8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .pill{font:600 12px Inter,Arial,sans-serif;fill:#40557F}
+    </style>
+  </defs>
+  <rect width="1600" height="900" rx="28" fill="url(#bg)"/>
+  <circle cx="1450" cy="90" r="210" fill="#C9D8FF" opacity=".22"/>
+  <circle cx="80" cy="860" r="240" fill="#BDECF1" opacity=".20"/>
+  <text x="80" y="82" class="eyebrow">SYSTEM DESIGN</text>
+  <text x="80" y="132" class="headline">From SOP document to reviewable workflow</text>
+  <text x="80" y="166" class="sub">A document-processing pipeline with structured extraction, validation, persistence, and human review.</text>
+
+  <!-- row 1 arrows -->
+  <path class="arrow" d="M430 350 H470"/>
+  <path class="arrow" d="M800 350 H840"/>
+  <path class="arrow" d="M1170 350 H1210"/>
+  <!-- row transition -->
+  <path class="arrow" d="M1400 465 V555 H1400 V610"/>
+  <!-- row 2 flows right to left -->
+  <path class="arrow" d="M1210 700 H1170"/>
+  <path class="arrow" d="M840 700 H800"/>
+  <path class="arrow" d="M470 700 H430"/>
+
+  <!-- Node 1 -->
+  <g transform="translate(80 235)">
+    <rect class="node" width="350" height="230" rx="22"/>
+    <rect width="350" height="9" rx="5" fill="url(#blue)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#blue)"/><text x="42" y="59" text-anchor="middle" class="step">01</text>
+    <text x="78" y="62" class="node-title">Upload interface</text>
+    <text x="28" y="112" class="node-detail">Next.js · React · TypeScript</text>
+    <text x="28" y="145" class="node-detail">User selects a .txt or text-based</text>
+    <text x="28" y="169" class="node-detail">.pdf document and submits it.</text>
+    <rect x="28" y="190" width="108" height="24" rx="12" fill="#EAF0FF"/><text x="82" y="206" text-anchor="middle" class="pill">Browser</text>
+  </g>
+  <!-- Node 2 -->
+  <g transform="translate(470 235)">
+    <rect class="node" width="330" height="230" rx="22"/>
+    <rect width="330" height="9" rx="5" fill="url(#teal)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#teal)"/><text x="42" y="59" text-anchor="middle" class="step">02</text>
+    <text x="78" y="62" class="node-title">API layer</text>
+    <text x="28" y="112" class="node-detail">FastAPI · multipart upload</text>
+    <text x="28" y="145" class="node-detail">Checks file size and invokes the</text>
+    <text x="28" y="169" class="node-detail">extraction workflow.</text>
+    <rect x="28" y="190" width="156" height="24" rx="12" fill="#E4F7F7"/><text x="106" y="206" text-anchor="middle" class="pill">POST /extract_process</text>
+  </g>
+  <!-- Node 3 -->
+  <g transform="translate(840 235)">
+    <rect class="node" width="330" height="230" rx="22"/>
+    <rect width="330" height="9" rx="5" fill="url(#teal)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#teal)"/><text x="42" y="59" text-anchor="middle" class="step">03</text>
+    <text x="78" y="62" class="node-title">Document reader</text>
+    <text x="28" y="112" class="node-detail">TXT · PyMuPDF</text>
+    <text x="28" y="145" class="node-detail">Extracts readable text from UTF-8</text>
+    <text x="28" y="169" class="node-detail">text files and text-based PDFs.</text>
+    <rect x="28" y="190" width="124" height="24" rx="12" fill="#E4F7F7"/><text x="90" y="206" text-anchor="middle" class="pill">Parsing stage</text>
+  </g>
+  <!-- Node 4 -->
+  <g transform="translate(1210 235)">
+    <rect class="node" width="310" height="230" rx="22"/>
+    <rect width="310" height="9" rx="5" fill="url(#violet)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#violet)"/><text x="42" y="59" text-anchor="middle" class="step">04</text>
+    <text x="78" y="62" class="node-title">AI extraction</text>
+    <text x="28" y="112" class="node-detail">LangGraph · ChatOpenAI</text>
+    <text x="28" y="145" class="node-detail">Produces a structured process</text>
+    <text x="28" y="169" class="node-detail">model from the SOP content.</text>
+    <rect x="28" y="190" width="135" height="24" rx="12" fill="#F0EAFE"/><text x="95" y="206" text-anchor="middle" class="pill">LLM stage</text>
+  </g>
+
+  <!-- Node 5 -->
+  <g transform="translate(1210 585)">
+    <rect class="node" width="310" height="230" rx="22"/>
+    <rect width="310" height="9" rx="5" fill="url(#blue)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#blue)"/><text x="42" y="59" text-anchor="middle" class="step">05</text>
+    <text x="78" y="62" class="node-title">Schema validation</text>
+    <text x="28" y="112" class="node-detail">Pydantic</text>
+    <text x="28" y="145" class="node-detail">Checks required fields, confidence</text>
+    <text x="28" y="169" class="node-detail">bounds, IDs, and dependencies.</text>
+    <rect x="28" y="190" width="126" height="24" rx="12" fill="#EAF0FF"/><text x="91" y="206" text-anchor="middle" class="pill">Validated model</text>
+  </g>
+  <!-- Node 6 -->
+  <g transform="translate(840 585)">
+    <rect class="node" width="330" height="230" rx="22"/>
+    <rect width="330" height="9" rx="5" fill="url(#teal)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#teal)"/><text x="42" y="59" text-anchor="middle" class="step">06</text>
+    <text x="78" y="62" class="node-title">Persistence</text>
+    <text x="28" y="112" class="node-detail">SQLAlchemy</text>
+    <text x="28" y="145" class="node-detail">Stores the process record and</text>
+    <text x="28" y="169" class="node-detail">review state.</text>
+    <rect x="28" y="190" width="170" height="24" rx="12" fill="#E4F7F7"/><text x="113" y="206" text-anchor="middle" class="pill">SQLite / PostgreSQL</text>
+  </g>
+  <!-- Node 7 -->
+  <g transform="translate(470 585)">
+    <rect class="node" width="330" height="230" rx="22"/>
+    <rect width="330" height="9" rx="5" fill="url(#violet)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#violet)"/><text x="42" y="59" text-anchor="middle" class="step">07</text>
+    <text x="78" y="62" class="node-title">Review API</text>
+    <text x="28" y="112" class="node-detail">FastAPI · REST endpoints</text>
+    <text x="28" y="145" class="node-detail">Lists records and accepts review</text>
+    <text x="28" y="169" class="node-detail">status updates.</text>
+    <rect x="28" y="190" width="170" height="24" rx="12" fill="#F0EAFE"/><text x="113" y="206" text-anchor="middle" class="pill">GET · PATCH</text>
+  </g>
+  <!-- Node 8 -->
+  <g transform="translate(80 585)">
+    <rect class="node" width="350" height="230" rx="22"/>
+    <rect width="350" height="9" rx="5" fill="url(#blue)"/>
+    <circle cx="42" cy="55" r="22" fill="url(#blue)"/><text x="42" y="59" text-anchor="middle" class="step">08</text>
+    <text x="78" y="62" class="node-title">Human review</text>
+    <text x="28" y="112" class="node-detail">Next.js workflow reviewer</text>
+    <text x="28" y="145" class="node-detail">Inspects extracted steps and JSON,</text>
+    <text x="28" y="169" class="node-detail">then approves or rejects the model.</text>
+    <rect x="28" y="190" width="156" height="24" rx="12" fill="#EAF0FF"/><text x="106" y="206" text-anchor="middle" class="pill">Human-in-the-loop</text>
+  </g>
+  <text x="80" y="865" class="sub">Extraction is LLM-assisted; validate the result and review it before operational use.</text>
+</svg>

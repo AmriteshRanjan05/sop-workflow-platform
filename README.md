@@ -2,6 +2,10 @@
 
 # SOP Workflow Platform
 
+<p align="center">
+  <img src="assets/hero-banner.jpg" alt="SOP Workflow Platform — document to validated workflow" width="100%" />
+</p>
+
 ### Turn standard operating procedures into structured, reviewable workflows.
 
 Upload a `.txt` or text-based `.pdf` SOP, extract its process steps with an LLM-powered pipeline, validate the structure, and review the resulting workflow from a simple web interface.
@@ -25,16 +29,13 @@ Standard operating procedures often describe business processes in lengthy, unst
 
 The extraction pipeline uses **LangGraph** to coordinate document reading, structured extraction, and validation. **Pydantic** enforces the output schema, while **FastAPI** exposes the workflow through a REST API. A **Next.js** interface lets a reviewer upload a document and inspect the generated steps.
 
-## How it works
+## Architecture
 
-```mermaid
-flowchart LR
-    A[Upload SOP<br/>TXT or text-based PDF] --> B[Read document]
-    B --> C[Extract process<br/>LangGraph + LLM]
-    C --> D[Validate structure<br/>Pydantic]
-    D --> E[Persist process record]
-    E --> F[Review workflow<br/>Approve or reject]
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="End-to-end SOP Workflow Platform architecture" width="100%" />
+</p>
+
+The request moves from the Next.js upload interface through FastAPI, document parsing, LangGraph extraction, and Pydantic validation. Validated records are persisted with SQLAlchemy and returned to the reviewer interface for human approval or rejection.
 
 ## Features
 
