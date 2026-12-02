@@ -1,0 +1,6 @@
+Expense Reimbursement Procedure
+1. An employee submits an expense claim with receipts, date, category and amount.
+2. The manager checks the business purpose and approves or rejects the claim.
+3. Finance validates the receipt and policy limits for approved claims.
+4. Finance schedules the reimbursement and records the transaction reference.
+5. The employee is notified when reimbursement is processed.

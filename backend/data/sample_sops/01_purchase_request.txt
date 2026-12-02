@@ -1,0 +1,5 @@
+Purchase Request Procedure
+1. An employee completes a purchase request with the item description, business reason, quantity and estimated cost.
+2. The employee submits the request to their line manager.
+3. The manager checks the business need and budget. If information is missing, the manager returns the request to the employee.
+4. The manager approves or rejects the complete request and records the decision.

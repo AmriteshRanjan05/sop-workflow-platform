@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sop_user
+      POSTGRES_PASSWORD: sop_password
+      POSTGRES_DB: sop_workflow
+    ports: ["5433:5432"]
+    volumes: ["sop_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sop_user -d sop_workflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://sop_user:sop_password@db:5432/sop_workflow
+      CORS_ORIGINS: http://localhost:3000
+    ports: ["8001:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  sop_pgdata:

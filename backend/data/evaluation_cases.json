@@ -1,0 +1,7 @@
+[
+  {"case_id":"SOP-01","expected":{"process_name":"Purchase Request","steps":[{"step_id":"S1","action":"Submit purchase request","role":"Employee","dependencies":[]},{"step_id":"S2","action":"Review request","role":"Manager","dependencies":["S1"]}]},"predicted":{}},
+  {"case_id":"SOP-02","expected":{"process_name":"Employee Onboarding","steps":[{"step_id":"S1","action":"Collect employee details","role":"HR","dependencies":[]}]},"predicted":{}},
+  {"case_id":"SOP-03","expected":{"process_name":"IT Access Request","steps":[{"step_id":"S1","action":"Create access request","role":"Employee","dependencies":[]}]},"predicted":{}},
+  {"case_id":"SOP-04","expected":{"process_name":"Expense Reimbursement","steps":[{"step_id":"S1","action":"Submit expense claim","role":"Employee","dependencies":[]}]},"predicted":{}},
+  {"case_id":"SOP-05","expected":{"process_name":"Incident Escalation","steps":[{"step_id":"S1","action":"Log incident","role":"Support Agent","dependencies":[]}]},"predicted":{}}
+]

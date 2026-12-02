@@ -1,0 +1,6 @@
+Incident Escalation Procedure
+1. A support agent logs the incident, impact, affected service and time reported.
+2. The agent assigns an initial severity based on the incident rubric.
+3. If the incident is high severity, the agent alerts the on-call engineer and incident manager.
+4. The incident manager coordinates investigation and status updates.
+5. The service owner confirms resolution and the support agent closes the incident record.

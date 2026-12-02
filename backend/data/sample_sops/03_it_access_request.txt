@@ -1,0 +1,6 @@
+IT Access Request Procedure
+1. An employee submits an access request naming the application and required access level.
+2. The line manager reviews the business justification.
+3. If approved, the IT administrator checks the request against the access policy.
+4. The IT administrator grants the approved access and records the change.
+5. The employee verifies access and closes the request.

@@ -1,0 +1,6 @@
+Employee Onboarding Procedure
+1. HR receives the signed offer and creates the new employee record.
+2. HR collects required personal and tax documents from the employee.
+3. The IT team provisions the approved laptop and required system accounts after receiving the onboarding ticket.
+4. The employee's manager confirms the start date and assigns an onboarding buddy.
+5. HR confirms that all onboarding checklist items are complete.
